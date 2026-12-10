@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every entangled unit vector $\\psi\\in\\mathbb C^2\\otimes\\mathbb C^3$",
+      "id": "normalized-pure-input",
+      "lean_fragment": "∀ ψ : Fin 2 × Fin 3 → ℂ,\n    star ψ ⬝ᵥ ψ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\psi$ is entangled, meaning there are no $a\\in\\mathbb C^2$ and $b\\in\\mathbb C^3$ with $\\psi_{ij}=a_i b_j$ for all $i,j$.",
+      "id": "entanglement",
+      "lean_fragment": "(¬ ∃ (a : Fin 2 → ℂ) (b : Fin 3 → ℂ),\n      ∀ (i : Fin 2) (j : Fin 3), ψ (i, j) = a i * b j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "put $\\rho=\\psi\\psi^\\dagger$. Write $T_B$ for the partial transpose on the qutrit factor, so $(\\rho^{T_B})_{(i,j),(i',j')}=\\rho_{(i,j'),(i',j)}$.",
+      "id": "density-and-partial-transpose",
+      "lean_fragment": "let ρ := Matrix.vecMulVec ψ (star ψ)\n    let ρTB : Matrix (Fin 2 × Fin 3) (Fin 2 × Fin 3) ℂ :=\n      Matrix.of (fun p q => ρ (p.1, q.2) (q.1, p.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the ordered qutrit basis $(|+1\\rangle,|0\\rangle,|-1\\rangle)$, set\n$$\nU=\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\-1&0&0\\end{pmatrix},\n\\qquad K=I_2\\otimes U.\n$$",
+      "id": "fixed-local-rotation",
+      "lean_fragment": "let U : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, -1; 0, 1, 0; -1, 0, 0]\n  let K := Matrix.kronecker (1 : Matrix (Fin 2) (Fin 2) ℂ) U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The measured reconstruction is\n$$\n\\rho_{\\mathrm{meas}}=\\tfrac12\\bigl(\\rho+K\\rho^{T_B}K^\\dagger\\bigr).\n$$",
+      "id": "measured-reconstruction",
+      "lean_fragment": "let ρmeas := (1 / 2 : ℂ) • (ρ + K * ρTB * K.conjTranspose)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\rho_{\\mathrm{meas}}$ have a strictly negative real eigenvalue? Equivalently, must there exist $\\lambda\\in\\mathbb R$ and $w\\in\\mathbb C^2\\otimes\\mathbb C^3$ with $\\lambda<0$, $w\\ne 0$ and $\\rho_{\\mathrm{meas}}w=\\lambda w$?",
+      "id": "negative-eigenpair",
+      "lean_fragment": "∃ (eigenvalue : ℝ) (w : Fin 2 × Fin 3 → ℂ),\n      eigenvalue < 0 ∧ w ≠ 0 ∧ ρmeas *ᵥ w = (eigenvalue : ℂ) • w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5d28bd302ac0c8a616843a64484e14faff7c501",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether this fixed reconstruction has a strictly negative real eigenpair for every normalized non-product qubit–qutrit amplitude, including arbitrary complex Schmidt bases.",
+      "credit": "Veronica Kanachova, Feng Liu and Zhoudunming Tu posed the conjecture in Appendix G of arXiv:2609.11151v1 (2026). Proposition 1 proves a restricted-basis case. TrureTuring subsequently provided the full fixed Lean declaration result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The 23 accessible spin parameters leave twelve unmeasured. Theorem 2 shows that negativity of the measured reconstruction is exactly the entanglement certification available from those data.",
+      "statement": "For every entangled unit vector $\\psi\\in\\mathbb C^2\\otimes\\mathbb C^3$, put $\\rho=\\psi\\psi^\\dagger$. Write $T_B$ for the partial transpose on the qutrit factor, so $(\\rho^{T_B})_{(i,j),(i',j')}=\\rho_{(i,j'),(i',j)}$. In the ordered qutrit basis $(|+1\\rangle,|0\\rangle,|-1\\rangle)$, set\n$$\nU=\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\-1&0&0\\end{pmatrix},\n\\qquad K=I_2\\otimes U.\n$$\nThe measured reconstruction is\n$$\n\\rho_{\\mathrm{meas}}=\\tfrac12\\bigl(\\rho+K\\rho^{T_B}K^\\dagger\\bigr).\n$$\nMust $\\rho_{\\mathrm{meas}}$ have a strictly negative real eigenvalue? Equivalently, must there exist $\\lambda\\in\\mathbb R$ and $w\\in\\mathbb C^2\\otimes\\mathbb C^3$ with $\\lambda<0$, $w\\ne 0$ and $\\rho_{\\mathrm{meas}}w=\\lambda w$?",
+      "title": "Kanachova–Liu–Tu pure-state detection conjecture"
+    },
+    "zh": {
+      "contribution": "猜想要求对任意不可乘积分解的归一化复振幅，包括任意复 Schmidt 基，证明固定测量重构存在严格负的实特征值及非零特征向量。",
+      "credit": "Veronica Kanachova、Feng Liu 和 Zhoudunming Tu 在 arXiv:2609.11151v1（2026）附录 G 提出该猜想。命题 1 给出限定基底的结果，TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 给出完整 Lean 解答。",
+      "motivation": "量子比特–量子三能级系统的 23 个可测自旋参数留下 12 个不可测参数。论文定理 2 表明，测量重构的负特征值精确刻画这些数据能否确证纠缠。",
+      "statement": "对于任意纠缠单位向量 $\\psi\\in\\mathbb C^2\\otimes\\mathbb C^3$，令 $\\rho=\\psi\\psi^\\dagger$。记 $T_B$ 为量子三能级一侧的偏转置，即 $(\\rho^{T_B})_{(i,j),(i',j')}=\\rho_{(i,j'),(i',j)}$。在按 $(|+1\\rangle,|0\\rangle,|-1\\rangle)$ 排列的量子三能级基底中，取\n$$\nU=\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\-1&0&0\\end{pmatrix},\n\\qquad K=I_2\\otimes U.\n$$\n测量重构矩阵为\n$$\n\\rho_{\\mathrm{meas}}=\\tfrac12\\bigl(\\rho+K\\rho^{T_B}K^\\dagger\\bigr).\n$$\n$\\rho_{\\mathrm{meas}}$ 是否必有严格为负的实特征值？也就是说，是否必存在 $\\lambda\\in\\mathbb R$ 和 $w\\in\\mathbb C^2\\otimes\\mathbb C^3$，使得 $\\lambda<0$、$w\\ne 0$ 且 $\\rho_{\\mathrm{meas}}w=\\lambda w$？",
+      "title": "Kanachova–Liu–Tu 量子比特–量子三能级纯态纠缠检测猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072722-5532-kanachova-liu-tu-pure-state-detection",
+  "review_scope": {
+    "boundary_cases": "Product states, the zero input and mixed states lie outside the entangled unit-vector quantification. States with arbitrarily small positive Schmidt weights remain covered, and zero eigenvalues cannot satisfy the conclusion.",
+    "correspondence": {
+      "conclusion": "Detection means a strictly negative eigenvalue of the measured Hermitian matrix, expressed by the existence of a real negative eigenvalue and a nonzero complex eigenvector with the exact eigen-equation.",
+      "correspondence": "The six anchored clauses match the decoded bilingual fields, frozen README and Target.lean. The fixed upstream claim uses the same domain, non-product hypothesis, measured reconstruction and explicit eigenpair.",
+      "definitions": "Eq. (3), p. 3 and Eqs. (S18)–(S19), p. 9 fix the half-sum reconstruction, qutrit partial transpose and local rotation. The normalized rank-one density represents the pure state.",
+      "hypotheses": "All complex qubit–qutrit amplitudes with unit norm and no product factorization are admitted, matching the source Schmidt-rank-two condition with both Schmidt bases free.",
+      "reviewer": "site-review-WxeZUb215vJ8RutbFD2X2Y-KLmQEF_L0lUHumFJ9Z5g",
+      "scope": "The full Appendix G pure-state conjecture is the requested proposition. The authors prove the restricted Proposition 1 and mixed-state blind windows in Proposition 2. The later TrureTuring proof addresses the full pure-state conjecture.",
+      "source_statement": "Appendix G, printed and PDF p. 9, Remark: numerical evidence on pure-state detection, conjectures without proof that the measured reconstruction detects every pure entangled state. Theorem 2 on p. 3 gives the equivalent absence of a separable compatible state."
+    },
+    "dependencies": "The target imports Mathlib and gives explicit definitions of the matrix, density, transpose and reconstruction. The cited source result has fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4. Server elaboration and topic CI establish actual typechecking.",
+    "domains": "The complete complex tensor product ℂ² ⊗ ℂ³ is represented by functions Fin 2 × Fin 3 → ℂ; all matrices are concretely indexed and λ is real.",
+    "nonvacuity": "The unit vector with amplitudes 1/√2 at (0,0) and (1,1), and zero elsewhere, has Schmidt rank two by its nonzero two-by-two minor, so the hypotheses have genuine instances.",
+    "preparer": "site-publication-d5d28bd302ac0c8a616843a64484e14faff7c501",
+    "reviewer": "site-review-WxeZUb215vJ8RutbFD2X2Y-KLmQEF_L0lUHumFJ9Z5g",
+    "source_sha256": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba",
+    "target_digest": "22760eb24e6b6ce9b3ce070189281f1324b7e9545e2c45ad9d06eaee565c0e71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Veronica Kanachova",
+      "Feng Liu",
+      "Zhoudunming Tu"
+    ],
+    "locator": "Appendix G, p. 9, “Remark: numerical evidence on pure-state detection,” after the verification of Proposition 1. The reconstruction is defined by Eq. (3) on p. 3. The qutrit basis, partial transpose and local conjugation are specified on p. 9, including Eqs. (S18)–(S19).",
+    "path": "README.md",
+    "prior_credit": "Veronica Kanachova, Feng Liu, and Zhoudunming Tu proved the restricted Schmidt-basis result in Proposition 1. TrureTuring proved the full conjecture in the fixed Lean declaration D5.S3.Quantum.Tomography.KanachovaLiuTuPureStateDetection.result.",
+    "revision": "d5d28bd302ac0c8a616843a64484e14faff7c501",
+    "sha256": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba"
+  },
+  "source_digest": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba",
+  "sources": {
+    "README.md": {
+      "sha256": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\ndef wishpool_target_prop : Prop :=\n  let U : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, -1; 0, 1, 0; -1, 0, 0]\n  let K := Matrix.kronecker (1 : Matrix (Fin 2) (Fin 2) ℂ) U\n  ∀ ψ : Fin 2 × Fin 3 → ℂ,\n    star ψ ⬝ᵥ ψ = 1 →\n    (¬ ∃ (a : Fin 2 → ℂ) (b : Fin 3 → ℂ),\n      ∀ (i : Fin 2) (j : Fin 3), ψ (i, j) = a i * b j) →\n    let ρ := Matrix.vecMulVec ψ (star ψ)\n    let ρTB : Matrix (Fin 2 × Fin 3) (Fin 2 × Fin 3) ℂ :=\n      Matrix.of (fun p q => ρ (p.1, q.2) (q.1, p.2))\n    let ρmeas := (1 / 2 : ℂ) • (ρ + K * ρTB * K.conjTranspose)\n    ∃ (eigenvalue : ℝ) (w : Fin 2 × Fin 3 → ℂ),\n      eigenvalue < 0 ∧ w ≠ 0 ∧ ρmeas *ᵥ w = (eigenvalue : ℂ) • w\n",
+    "state": "preparing",
+    "target_digest": "22760eb24e6b6ce9b3ce070189281f1324b7e9545e2c45ad9d06eaee565c0e71"
+  },
+  "target_id": "proposition"
+}

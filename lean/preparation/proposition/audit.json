@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalization excludes the zero vector, while the universal domain includes complex entries, zero coordinates and arbitrary Schmidt bases.",
+      "clause": "normalized-pure-input",
+      "conclusion": "For each eligible pure input the subsequent reconstruction must have a negative eigenpair, as asked in Appendix G, p. 9.",
+      "definitions": "The tensor product in the fixed product basis is represented by complex-valued functions on Fin 2 × Fin 3. The inner product with the conjugate equals the squared Hilbert norm.",
+      "dependencies": "Mathlib supplies the finite index types, complex numbers, conjugation and dot product. These are concrete mathematical objects with the stated dimensions.",
+      "hypotheses": "The equation star ψ ⬝ᵥ ψ = 1 expresses the unit norm of the input. Entanglement is a further implication hypothesis audited below.",
+      "nonvacuity": "A normalized vector supported at (0,0) and (1,1) with amplitudes 1/√2 has rank two and meets the domain and norm conditions.",
+      "quantifiers": "Every complex six-coordinate vector is universally quantified with the qubit index first, covering arbitrary complex Schmidt bases.",
+      "scope_and_credit": "The source is Kanachova, Liu and Tu, arXiv:2609.11151v1, p. 2 and Appendix G, p. 9. The full quantification belongs to the numerical-evidence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit product vectors are excluded by the hypothesis and the zero vector by normalization. Arbitrarily small positive Schmidt weights remain included.",
+      "clause": "entanglement",
+      "conclusion": "The resulting implication asks for detection of every normalized entangled pure state, the quantifier in the Appendix G conjecture.",
+      "definitions": "Product pure states are coordinatewise simple tensors. For unit vectors in 2 × 3 the absence of such a factorization is equivalent to Schmidt rank exactly two, as stated on p. 9.",
+      "dependencies": "The target uses ordinary existential and universal quantifiers and complex multiplication to specify the Schmidt-rank condition directly.",
+      "hypotheses": "The non-product predicate is assumed alongside norm one. It allows arbitrary complex factors when testing whether a product expression exists.",
+      "nonvacuity": "The rank-two amplitude with the two nonzero diagonal entries 1/√2 cannot factor because its two-by-two diagonal minor is nonzero.",
+      "quantifiers": "For each universally quantified ψ the hypothesis negates existence of a pair of complex coordinate vectors whose product agrees at every i and j.",
+      "scope_and_credit": "Appendix G, p. 9 says pure-state entanglement is exactly Schmidt rank two. The preceding Proposition 1 adds restricted bases only to its own half-negativity result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries of the density are unchanged by the partial transpose. Positions in a single qutrit or qubit subspace retain the same index rule.",
+      "clause": "density-and-partial-transpose",
+      "conclusion": "The matrix ρTB is the exact intermediate operand of the measured reconstruction in Eq. (3), preserving the source detector.",
+      "definitions": "The outer product entry is ψ(i,j) times the conjugate of ψ(i′,j′). The partial transpose swaps precisely the second coordinates j and j′, as in Appendix G, p. 9.",
+      "dependencies": "Matrix.vecMulVec, pointwise star, and Matrix.of are Mathlib definitions on the explicit finite index set. The source fixes the same second-factor transpose convention.",
+      "hypotheses": "A unit ψ gives a Hermitian positive rank-one density of trace one. No reality or basis restriction is imposed on the amplitudes.",
+      "nonvacuity": "The explicit outer product and transpose operate on every permitted ψ, including the normalized rank-two example supported at (0,0) and (1,1).",
+      "quantifiers": "The rank-one matrix and partial transpose are formed for each eligible ψ and at all six-by-six row-column positions p and q.",
+      "scope_and_credit": "The density and transpose are the source definitions in Appendix G, p. 9, with the pure-state restriction of the conjecture. They preserve the meson-factor convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The middle qutrit basis vector is fixed while the outer ones exchange with minus signs. K acts identically on the qubit factor.",
+      "clause": "fixed-local-rotation",
+      "conclusion": "The resulting K conjugates the second-factor partial transpose in the reconstruction, matching the local unitary map in Eq. (3).",
+      "definitions": "The three rows of U are (0,0,−1), (0,1,0), (−1,0,0), exactly Eq. (S18). K is the six-by-six identity-on-qubit Kronecker product from Eq. (S19).",
+      "dependencies": "Mathlib provides the finite matrix literal, identity matrix and Matrix.kronecker, expressing Eqs. (S18) and (S19) as concrete definitions.",
+      "hypotheses": "The source fixes the qutrit basis +1, 0, −1 and uses precisely the given U. No independent choice of U or basis rotation is assumed.",
+      "nonvacuity": "The stated matrix is a concrete real symmetric unitary with U² = I₃, so the fixed local conjugation is well-defined for every allowed input.",
+      "quantifiers": "U and K are fixed before the universal ψ binder. The same numerical matrices are used for every pure input in the ordered basis.",
+      "scope_and_credit": "Appendix G, p. 9 supplies the helicity basis and matrix. The symbol K in the frozen statement names the product I₂ ⊗ U, whereas the paper writes that expression explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient is exactly the complex scalar one half. Product inputs give legitimate reconstructions, while the source permits blind windows on mixed inputs.",
+      "clause": "measured-reconstruction",
+      "conclusion": "This measured matrix is the one required to have a negative eigenvalue by the conjecture. It is Hermitian and need not be positive semidefinite.",
+      "definitions": "The formula averages ρ and the local conjugate KρTBK† with equal coefficient one half, exactly Eq. (3) on p. 3 with Eq. (S19).",
+      "dependencies": "The target uses Mathlib matrix addition, multiplication, conjugate transpose and scalar action. Source Eq. (3) gives their composition and coefficient.",
+      "hypotheses": "All operands have six-by-six complex matrix dimensions. The input density is rank one and the basis, transpose and local conjugation are fixed above.",
+      "nonvacuity": "The average is always defined for normalized complex amplitudes. The rank-two example establishes an actual input satisfying both hypotheses.",
+      "quantifiers": "One measured matrix is formed from each ψ using the previously fixed K and the partial transpose of that input density.",
+      "scope_and_credit": "The paper introduces the 23-parameter reconstruction in Eq. (3), p. 3. Appendix G, p. 9 checks the sign-flip convention and states the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues and zero vectors fail the stated conclusion. Entangled states arbitrarily near the product boundary are still subject to strict negativity.",
+      "clause": "negative-eigenpair",
+      "conclusion": "The conjunction requires the exact eigen-equation with the real eigenvalue embedded in ℂ, as well as strict negativity and a genuine nonzero eigenvector.",
+      "definitions": "A strictly negative real eigenpair of the Hermitian reconstruction consists of a real number below zero and a nonzero vector satisfying the matrix action equation.",
+      "dependencies": "Mathlib provides real order, complex scalar embedding and matrix-vector multiplication. Theorem 2 and Lemma 1 of the source equate negativity with exact certifiability.",
+      "hypotheses": "Existence of the eigenpair is conditional on precisely the unit and entanglement assumptions; w ranges over the full six-dimensional complex space.",
+      "nonvacuity": "The normalized rank-two example prevents a vacuous input class, and requiring w nonzero prevents the trivial zero-vector witness for arbitrary eigenvalues.",
+      "quantifiers": "For every normalized non-product ψ there must exist a real eigenvalue and a complex nonzero eigenvector, each potentially depending on ψ.",
+      "scope_and_credit": "Appendix G, p. 9 explicitly conjectures detection of all pure entangled states without proof. The fixed TrureTuring theorem result supplies the complete affirmative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "315fec67fe53fea635e0fe0306e0ceb86775bf286b4552c52044a4e29f7bf62d",
+  "repository": "lean4human/L4H-20261210-072722-5532-kanachova-liu-tu-pure-state-detection",
+  "reviewer_operation": "site-review-WxeZUb215vJ8RutbFD2X2Y-KLmQEF_L0lUHumFJ9Z5g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete p. 9 Appendix G conjecture, its equivalent no-separable-completion sentence, the p. 3 Theorem 2 and Eq. (3), and the p. 9 partial-transpose definition and Eqs. (S18)–(S19) were read in the archived v1 paper. The six clauses account for the universal complex pure-state domain, normalization, non-productness, rank-one density and second-factor transpose, fixed local rotation, half-sum reconstruction and strict negative real eigenpair. Theorem 2 explains why the no-separable-completion formulation is the same question. The whole paper was checked for other mathematical questions, and the physics questions and remarks have distinct source coordinates. Both translations match the frozen manuscript, with equivalent word order of the coordinate quantifiers.",
+  "source_digest": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba",
+  "target_id": "proposition"
+}
