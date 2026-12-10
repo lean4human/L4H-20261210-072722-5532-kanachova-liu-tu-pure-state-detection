@@ -24,6 +24,30 @@
           "value": "由定理 2，负特征值意味着仅凭 23 个可测参数即可确证纠缠。该猜想问，这项检测能否识别每个纠缠纯态。"
         }
       },
+      "review": {
+        "boundary_cases": "Product states, the zero input and mixed states lie outside the entangled unit-vector quantification. States with arbitrarily small positive Schmidt weights remain covered, and zero eigenvalues cannot satisfy the conclusion.",
+        "correspondence": {
+          "conclusion": "Detection means a strictly negative eigenvalue of the measured Hermitian matrix, expressed by the existence of a real negative eigenvalue and a nonzero complex eigenvector with the exact eigen-equation.",
+          "correspondence": "The six anchored clauses match the decoded bilingual fields, frozen README and Target.lean. The fixed upstream claim uses the same domain, non-product hypothesis, measured reconstruction and explicit eigenpair.",
+          "definitions": "Eq. (3), p. 3 and Eqs. (S18)–(S19), p. 9 fix the half-sum reconstruction, qutrit partial transpose and local rotation. The normalized rank-one density represents the pure state.",
+          "hypotheses": "All complex qubit–qutrit amplitudes with unit norm and no product factorization are admitted, matching the source Schmidt-rank-two condition with both Schmidt bases free.",
+          "reviewer": "site-review-WxeZUb215vJ8RutbFD2X2Y-KLmQEF_L0lUHumFJ9Z5g",
+          "scope": "The full Appendix G pure-state conjecture is the requested proposition. The authors prove the restricted Proposition 1 and mixed-state blind windows in Proposition 2. The later TrureTuring proof addresses the full pure-state conjecture.",
+          "source_statement": "Appendix G, printed and PDF p. 9, Remark: numerical evidence on pure-state detection, conjectures without proof that the measured reconstruction detects every pure entangled state. Theorem 2 on p. 3 gives the equivalent absence of a separable compatible state."
+        },
+        "dependencies": "The target imports Mathlib and gives explicit definitions of the matrix, density, transpose and reconstruction. The cited source result has fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4. Server elaboration and topic CI establish actual typechecking.",
+        "domains": "The complete complex tensor product ℂ² ⊗ ℂ³ is represented by functions Fin 2 × Fin 3 → ℂ; all matrices are concretely indexed and λ is real.",
+        "evidence": {
+          "audit_sha256": "a0cf1f9c5bc045eeefaac27b69f5d13cc932eac8d605eb70f783b5c9530bae9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "315fec67fe53fea635e0fe0306e0ceb86775bf286b4552c52044a4e29f7bf62d"
+        },
+        "nonvacuity": "The unit vector with amplitudes 1/√2 at (0,0) and (1,1), and zero elsewhere, has Schmidt rank two by its nonzero two-by-two minor, so the hypotheses have genuine instances.",
+        "preparer": "site-publication-d5d28bd302ac0c8a616843a64484e14faff7c501",
+        "reviewer": "site-review-WxeZUb215vJ8RutbFD2X2Y-KLmQEF_L0lUHumFJ9Z5g",
+        "source_sha256": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba",
+        "target_digest": "22760eb24e6b6ce9b3ce070189281f1324b7e9545e2c45ad9d06eaee565c0e71"
+      },
       "source": {
         "authors": [
           "Veronica Kanachova",
@@ -36,7 +60,7 @@
         "revision": "d5d28bd302ac0c8a616843a64484e14faff7c501",
         "sha256": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22760eb24e6b6ce9b3ce070189281f1324b7e9545e2c45ad9d06eaee565c0e71"
     }
   }
