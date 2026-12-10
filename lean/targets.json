@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072722-5532-kanachova-liu-tu-pure-state-detection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every entangled unit vector $\\psi\\in\\mathbb C^2\\otimes\\mathbb C^3$, put $\\rho=\\psi\\psi^\\dagger$. Write $T_B$ for the partial transpose on the qutrit factor, so $(\\rho^{T_B})_{(i,j),(i',j')}=\\rho_{(i,j'),(i',j)}$. In the ordered qutrit basis $(|+1\\rangle,|0\\rangle,|-1\\rangle)$, set\n$$\nU=\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\-1&0&0\\end{pmatrix},\n\\qquad K=I_2\\otimes U.\n$$\nThe measured reconstruction is\n$$\n\\rho_{\\mathrm{meas}}=\\tfrac12\\bigl(\\rho+K\\rho^{T_B}K^\\dagger\\bigr).\n$$\nMust $\\rho_{\\mathrm{meas}}$ have a strictly negative real eigenvalue? Equivalently, must there exist $\\lambda\\in\\mathbb R$ and $w\\in\\mathbb C^2\\otimes\\mathbb C^3$ with $\\lambda<0$, $w\\ne 0$ and $\\rho_{\\mathrm{meas}}w=\\lambda w$?",
+          "title": "Kanachova–Liu–Tu pure-state detection conjecture",
+          "value": "By Theorem 2, a negative eigenvalue certifies entanglement from the 23 accessible parameters alone. The conjecture asks whether this test detects every entangled pure input."
+        },
+        "zh": {
+          "statement": "对于任意纠缠单位向量 $\\psi\\in\\mathbb C^2\\otimes\\mathbb C^3$，令 $\\rho=\\psi\\psi^\\dagger$。记 $T_B$ 为量子三能级一侧的偏转置，即 $(\\rho^{T_B})_{(i,j),(i',j')}=\\rho_{(i,j'),(i',j)}$。在按 $(|+1\\rangle,|0\\rangle,|-1\\rangle)$ 排列的量子三能级基底中，取\n$$\nU=\\begin{pmatrix}0&0&-1\\\\0&1&0\\\\-1&0&0\\end{pmatrix},\n\\qquad K=I_2\\otimes U.\n$$\n测量重构矩阵为\n$$\n\\rho_{\\mathrm{meas}}=\\tfrac12\\bigl(\\rho+K\\rho^{T_B}K^\\dagger\\bigr).\n$$\n$\\rho_{\\mathrm{meas}}$ 是否必有严格为负的实特征值？也就是说，是否必存在 $\\lambda\\in\\mathbb R$ 和 $w\\in\\mathbb C^2\\otimes\\mathbb C^3$，使得 $\\lambda<0$、$w\\ne 0$ 且 $\\rho_{\\mathrm{meas}}w=\\lambda w$？",
+          "title": "Kanachova–Liu–Tu 量子比特–量子三能级纯态纠缠检测猜想",
+          "value": "由定理 2，负特征值意味着仅凭 23 个可测参数即可确证纠缠。该猜想问，这项检测能否识别每个纠缠纯态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Veronica Kanachova",
+          "Feng Liu",
+          "Zhoudunming Tu"
+        ],
+        "locator": "Appendix G, p. 9, “Remark: numerical evidence on pure-state detection,” after the verification of Proposition 1. The reconstruction is defined by Eq. (3) on p. 3. The qutrit basis, partial transpose and local conjugation are specified on p. 9, including Eqs. (S18)–(S19).",
+        "path": "README.md",
+        "prior_credit": "Veronica Kanachova, Feng Liu, and Zhoudunming Tu proved the restricted Schmidt-basis result in Proposition 1. TrureTuring proved the full conjecture in the fixed Lean declaration D5.S3.Quantum.Tomography.KanachovaLiuTuPureStateDetection.result.",
+        "revision": "d5d28bd302ac0c8a616843a64484e14faff7c501",
+        "sha256": "78294164021c810738220dc9dbdcc17edaa08709730e513c84d293643c68baba"
+      },
+      "state": "preparing",
+      "target_digest": "22760eb24e6b6ce9b3ce070189281f1324b7e9545e2c45ad9d06eaee565c0e71"
+    }
+  }
 }
